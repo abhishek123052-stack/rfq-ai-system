@@ -1,0 +1,17 @@
+numpy
+pandas
+scikit-learn
+tensorflow
+transformers
+torch
+fastapi
+uvicorn
+pydantic
+spacy
+nltk
+openai
+langchain
+faiss-cpu
+streamlit
+pytest
+jupyter
