@@ -23,7 +23,5 @@ coverage.xml
 *.egg-info/
 dist/
 build/
-data/
-models/
 .env
 .DS_Store

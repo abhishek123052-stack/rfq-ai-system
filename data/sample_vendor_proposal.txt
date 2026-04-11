@@ -1,0 +1,21 @@
+Proposal Summary:
+ABC Networks proposes a comprehensive network modernization program for the client’s three regional offices.
+
+Solution Components:
+- Next-generation firewalls (NGFW) with intrusion prevention and web filtering
+- Encrypted SD-WAN overlay with dynamic traffic steering
+- Zero-trust access gateway with adaptive MFA
+- Cloud-native monitoring dashboard and 24/7 SOC support
+
+Key Benefits:
+- Improved security posture across distributed locations
+- Better performance for remote workforce connections
+- Faster incident detection and response
+- Simplified vendor management through a single-pane network operations center
+
+Assumptions:
+- Existing cabling and rack space are sufficient
+- No major changes to current ISP circuits during rollout
+- Customer provides access to existing network diagrams and device inventories
+
+Estimated delivery: 14 weeks from contract approval.

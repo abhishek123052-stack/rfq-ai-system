@@ -10,14 +10,18 @@ from app.components.utils import initialize_session_state, parse_uploaded_files
 
 initialize_session_state()
 
-st.title("2. Vendor Document Upload")
+st.title("2. Vendor Response Upload")
 st.markdown(
-    "Upload RFQ-related vendor documents, proposals, or contract excerpts for the AI pipeline to review."
+    "Upload one response document per vendor. The system accepts messy vendor files and preserves them for extraction."
+)
+
+st.info(
+    "Upload vendor responses in any supported format: txt, csv, pdf, docx, xlsx, pptx."
 )
 
 uploaded_files = st.file_uploader(
-    "Upload files",
-    type=["txt", "csv", "pdf", "docx"],
+    "Upload vendor documents",
+    type=["txt", "csv", "pdf", "docx", "xlsx", "pptx"],
     accept_multiple_files=True,
 )
 
@@ -27,12 +31,12 @@ if uploaded_files:
     st.success(f"{len(uploaded_files)} document(s) uploaded.")
 
 if st.session_state.parsed_documents:
-    st.markdown("### Uploaded documents")
+    st.markdown("### Uploaded vendor documents")
     for doc in st.session_state.parsed_documents:
         with st.expander(doc["name"]):
             st.write(f"Type: {doc['type']}")
-            if doc["content"].startswith("<binary file:"):
-                st.warning("Binary or unsupported document preview.")
+            if doc["is_binary"]:
+                st.warning("Binary or unsupported document preview. The document is stored for extraction.")
             else:
                 st.text_area(
                     "Document preview",

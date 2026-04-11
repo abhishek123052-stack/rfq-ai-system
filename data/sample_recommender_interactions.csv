@@ -1,0 +1,7 @@
+user_id,item_id,rating,item_name,vendor_name
+1,101,5,NGFW Appliance,ABC Networks
+1,102,4,SD-WAN Service,Vertex Communications
+2,101,4,NGFW Appliance,GlobalSecure Solutions
+2,103,3,Zero Trust Access,TechBridge Systems
+3,104,5,Managed SOC,ABC Networks
+3,102,4,SD-WAN Service,Vertex Communications

@@ -1,0 +1,19 @@
+RFQ Title: Secure Network Infrastructure Upgrade
+
+Overview:
+We are seeking proposals for a turnkey upgrade to our corporate network infrastructure across three regional offices (North America, Europe, and APAC). The solution must support secure remote access, enhanced threat detection, and simplified management for up to 1,200 users.
+
+Scope:
+- Replace legacy firewalls with next-generation firewalls.
+- Deploy secure SD-WAN connectivity between sites.
+- Implement zero-trust access controls and MFA for remote users.
+- Provide centralized monitoring, logging, and incident response support.
+
+Timeline:
+Project kickoff in Q3 2026, with phased rollout complete within 16 weeks.
+
+Evaluation Criteria:
+- Technical fit and security posture
+- Vendor experience with global enterprise network deployments
+- Total cost of ownership and managed support options
+- Time to delivery and transition planning

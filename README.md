@@ -59,6 +59,11 @@ To deploy on Streamlit Community Cloud, link this repository and use the `stream
   - `multi_agent/`: Agent orchestration
 - `tests/`: Unit and integration tests
 - `data/`: Sample data and datasets
+  - `data/sample_rfq_description.txt` — example RFQ input text
+  - `data/sample_vendor_proposal.txt` — sample vendor proposal document
+  - `data/sample_vendor_list.csv` — example vendor identity data
+  - `data/sample_recommender_interactions.csv` — example recommendation interaction dataset
+  - `data/sample_vendor_responses/` — sample vendor response documents for upload testing
 - `models/`: Trained models and checkpoints
 - `scripts/`: Utility scripts
 

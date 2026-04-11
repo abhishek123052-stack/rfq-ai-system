@@ -10,9 +10,9 @@ from app.components.utils import initialize_session_state, simulate_analysis
 
 initialize_session_state()
 
-st.title("4. Analysis")
+st.title("4. Technical & Commercial Analysis")
 st.markdown(
-    "Review the technical and commercial analysis generated from the extracted RFQ details."
+    "Review live analysis of vendor responses and compare cost, delivery, and completeness."
 )
 
 if not st.session_state.extraction_result:
@@ -25,8 +25,18 @@ else:
 
 if st.session_state.analysis_result:
     st.markdown("### Analysis summary")
-    st.json(st.session_state.analysis_result)
-    col1, col2, col3 = st.columns(3)
-    col1.metric("Technical readiness", st.session_state.analysis_result["technical_readiness"])
-    col2.metric("Commercial strength", st.session_state.analysis_result["commercial_strength"])
-    col3.metric("Risk level", st.session_state.analysis_result["risk_level"])
+    st.metric("Technical readiness", st.session_state.analysis_result["technical_readiness"])
+    st.metric("Commercial strength", st.session_state.analysis_result["commercial_strength"])
+    st.metric("Risk level", st.session_state.analysis_result["risk_level"])
+
+    if st.session_state.analysis_result.get("cost_comparison"):
+        st.markdown("### Cost comparison")
+        st.table(st.session_state.analysis_result["cost_comparison"])
+
+    if st.session_state.analysis_result.get("vendor_rankings"):
+        st.markdown("### Vendor rankings")
+        st.table(st.session_state.analysis_result["vendor_rankings"])
+
+    if st.session_state.analysis_result.get("evidence_documents"):
+        st.markdown("### Evidence from documents")
+        st.write(st.session_state.analysis_result["evidence_documents"])

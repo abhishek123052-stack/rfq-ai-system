@@ -10,17 +10,17 @@ from app.components.utils import initialize_session_state, simulate_extraction, 
 
 initialize_session_state()
 
-st.title("3. Extraction")
+st.title("3. Extraction & Normalization")
 st.markdown(
-    "Run the extraction stage to produce a structured RFQ summary, capture key requirements, and flag risks."
+    "Extract key RFQ requirements and normalize vendor quotations into a consistent structure."
 )
 
-if not st.session_state.rfq_text and not st.session_state.parsed_documents:
-    st.warning("Please add RFQ text and upload documents before running extraction.")
+if not st.session_state.rfq_fields.get("title") or not st.session_state.parsed_documents:
+    st.warning("Please save RFQ details and upload vendor documents before running extraction.")
 else:
     if st.button("Run extraction"):
         extraction_result = simulate_extraction(
-            st.session_state.rfq_text,
+            st.session_state.rfq_fields,
             st.session_state.parsed_documents,
         )
         st.session_state.extraction_result = extraction_result
@@ -32,8 +32,15 @@ else:
         st.success("Extraction complete.")
 
 if st.session_state.extraction_result:
-    st.markdown("### Extracted structure")
-    st.json(st.session_state.extraction_result)
+    st.markdown("### Extracted RFQ summary")
+    st.write(st.session_state.extraction_result.get("rfq_summary"))
+    st.markdown("### Normalized requirements")
+    st.json(st.session_state.extraction_result.get("key_requirements", []))
+
+    if st.session_state.extraction_result.get("normalized_quotes"):
+        st.markdown("### Normalized vendor quotations")
+        st.table(st.session_state.extraction_result["normalized_quotes"])
+
     if st.session_state.extraction_result.get("validation"):
         st.markdown("### Hallucination validation")
         st.json(st.session_state.extraction_result["validation"])

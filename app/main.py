@@ -18,35 +18,50 @@ initialize_session_state()
 
 st.title("RFQ AI System Prototype")
 st.markdown(
-    "This prototype demonstrates a browser-ready RFQ workflow with input, document upload, extraction, analysis, and recommendation."  
+    "This prototype demonstrates an RFQ-driven workflow that generates vendor questionnaires, ingests messy vendor responses, normalizes quotations, and recommends award decisions."
 )
 
 with st.sidebar:
     st.header("Quick start")
     st.markdown(
         "1. Open **RFQ Input** page\n"
-        "2. Add a short RFQ description\n"
-        "3. Upload vendor / contract documents\n"
-        "4. Review extraction, analysis, and recommendation"
+        "2. Enter RFQ details and generate vendor questionnaire\n"
+        "3. Upload vendor response documents\n"
+        "4. Run extraction and normalization\n"
+        "5. Review analysis and award recommendation"
     )
     st.divider()
     if st.button("Reset workspace"):
-        for key in [
-            "rfq_text",
+        keys = [
+            "rfq_fields",
+            "generated_questionnaire",
             "uploaded_docs",
             "parsed_documents",
             "extraction_result",
             "analysis_result",
             "recommendation_result",
-        ]:
-            st.session_state[key] = [] if isinstance(st.session_state.get(key), list) else ""
+        ]
+        for key in keys:
+            if key == "rfq_fields":
+                st.session_state[key] = {
+                    "title": "",
+                    "general_info": "",
+                    "scope_of_work": "",
+                    "line_items": "",
+                    "timeline": "",
+                    "compliance_requirements": "",
+                    "evaluation_criteria": "",
+                    "budget": "",
+                }
+            else:
+                st.session_state[key] = [] if isinstance(st.session_state.get(key), list) else {}
         st.experimental_rerun()
 
 st.markdown("---")
 
 st.subheader("Workspace status")
 col1, col2, col3 = st.columns(3)
-col1.metric("RFQ text", "Saved" if st.session_state.rfq_text else "Missing")
+col1.metric("RFQ saved", "Yes" if st.session_state.rfq_fields.get("title") else "No")
 col2.metric("Documents", len(st.session_state.uploaded_docs))
 col3.metric(
     "Extraction",
@@ -54,5 +69,5 @@ col3.metric(
 )
 
 st.info(
-    "Use the page menu at the top to move through the workflow: RFQ Input → Document Upload → Extraction → Analysis → Recommendation."
+    "Use the page menu at the top to move through the workflow: RFQ Input → Vendor Upload → Extraction → Analysis → Recommendation."
 )
