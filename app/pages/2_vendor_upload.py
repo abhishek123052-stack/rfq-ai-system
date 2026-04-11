@@ -16,12 +16,12 @@ st.markdown(
 )
 
 st.info(
-    "Upload vendor responses in any supported format: txt, csv, pdf, docx, xlsx, pptx."
+    "Upload vendor responses in one of these formats: txt or csv."
 )
 
 uploaded_files = st.file_uploader(
     "Upload vendor documents",
-    type=["txt", "csv", "pdf", "docx", "xlsx", "pptx"],
+    type=["txt", "csv"],
     accept_multiple_files=True,
 )
 
