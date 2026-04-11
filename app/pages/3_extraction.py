@@ -15,12 +15,13 @@ st.markdown(
     "Extract key RFQ requirements and normalize vendor quotations into a consistent structure."
 )
 
-if not st.session_state.rfq_fields.get("title") or not st.session_state.parsed_documents:
+rfq_fields = st.session_state.get("rfq_fields", {})
+if not rfq_fields.get("title") or not st.session_state.parsed_documents:
     st.warning("Please save RFQ details and upload vendor documents before running extraction.")
 else:
     if st.button("Run extraction"):
         extraction_result = simulate_extraction(
-            st.session_state.rfq_fields,
+            rfq_fields,
             st.session_state.parsed_documents,
         )
         st.session_state.extraction_result = extraction_result

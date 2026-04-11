@@ -15,7 +15,16 @@ st.markdown(
     "Capture structured RFQ details and generate vendor questions directly from the requirement statement."
 )
 
-rfq_fields = st.session_state.rfq_fields
+rfq_fields = st.session_state.get("rfq_fields", {
+    "title": "",
+    "general_info": "",
+    "scope_of_work": "",
+    "line_items": "",
+    "timeline": "",
+    "compliance_requirements": "",
+    "evaluation_criteria": "",
+    "budget": "",
+})
 with st.form("rfq_form"):
     title = st.text_input("RFQ title", value=rfq_fields.get("title", ""))
     general_info = st.text_area(

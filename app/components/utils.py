@@ -26,8 +26,12 @@ def initialize_session_state() -> None:
         "analysis_result": {},
         "recommendation_result": {},
     }
+
+    if "rfq_text" in st.session_state and "rfq_fields" not in st.session_state:
+        defaults["rfq_fields"]["general_info"] = st.session_state.get("rfq_text", "")
+
     for key, value in defaults.items():
-        if key not in st.session_state:
+        if key not in st.session_state or not isinstance(st.session_state.get(key), type(value)):
             st.session_state[key] = value
 
 

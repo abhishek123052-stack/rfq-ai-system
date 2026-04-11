@@ -61,7 +61,8 @@ st.markdown("---")
 
 st.subheader("Workspace status")
 col1, col2, col3 = st.columns(3)
-col1.metric("RFQ saved", "Yes" if st.session_state.rfq_fields.get("title") else "No")
+rfq_fields = st.session_state.get("rfq_fields", {})
+col1.metric("RFQ saved", "Yes" if rfq_fields.get("title") else "No")
 col2.metric("Documents", len(st.session_state.uploaded_docs))
 col3.metric(
     "Extraction",
